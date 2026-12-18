@@ -1,11 +1,12 @@
 # fakeOLX
 
-Mała aplikacja na Androida w stylu OLX. Po założeniu konta można przeglądać ogłoszenia innych
+Aplikacja ogłoszeniowa na Androida wzorowana na OLX. Po założeniu konta można przeglądać ogłoszenia innych
 osób, wyszukiwać je i filtrować po kategoriach, zapisywać w ulubionych i wystawiać własne.
 Swoje ogłoszenia można potem edytować albo usuwać w zakładce „Moje”.
 
-Backendu nie pisałem od zera. Logowanie i rejestracja działają na Firebase Authentication,
-a ogłoszenia i profile użytkowników leżą w Cloud Firestore (kolekcje `ogloszenia` i `users`).
+Aplikacja nie ma własnego serwera. Logowanie i rejestracja działają na Firebase Authentication,
+a ogłoszenia i profile użytkowników są przechowywane w Cloud Firestore (kolekcje `ogloszenia`
+i `users`).
 
 ## Ekrany
 
@@ -26,23 +27,23 @@ Coil do ładowania zdjęć, Firebase Auth i Cloud Firestore.
 
 ## Uruchomienie
 
-Projekt otwiera się w Android Studio i odpala jak każdą aplikację. Z terminala potrzebny jest
-JDK 17 albo 21 (Gradle 8.13 nie działa jeszcze z JDK 25):
+Projekt można otworzyć w Android Studio i uruchomić na emulatorze lub telefonie. Do budowania
+z terminala potrzebny jest JDK 17 albo 21 (Gradle 8.13 nie obsługuje jeszcze JDK 25):
 
 ```bash
 ./gradlew assembleDebug
 ./gradlew testDebugUnitTest
 ```
 
-W repozytorium jest `app/google-services.json` mojego projektu Firebase. Jeśli chcesz używać
-własnej bazy, podmień ten plik na swój z konsoli Firebase.
+Repozytorium zawiera `app/google-services.json` mojego projektu Firebase. Aby użyć własnej bazy,
+należy zastąpić ten plik konfiguracją z własnego projektu w konsoli Firebase.
 
 ## Reguły bezpieczeństwa
 
 Plik `firestore.rules` opisuje, kto może czytać i zmieniać dane: ogłoszenia widzi każdy
 zalogowany użytkownik, ale edytować i usuwać może tylko autor. Dokument w `users` jest dostępny
-tylko dla właściciela. Reguły trzeba wkleić w konsoli Firebase (Firestore → Reguły) albo wgrać
-przez `firebase deploy --only firestore:rules`.
+tylko dla właściciela. Reguły można wkleić w konsoli Firebase (Firestore, zakładka Reguły) albo wdrożyć poleceniem
+`firebase deploy --only firestore:rules`.
 
 ## Struktura
 
